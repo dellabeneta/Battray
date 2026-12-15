@@ -4,7 +4,10 @@
 
 **Português** · [English](README.en.md)
 
-Mostra na bandeja do Windows a bateria do mouse **Logitech PRO X Superlight 2** e do teclado **AULA F75**, sem precisar do G HUB nem do driver da AULA.
+Mostra na bandeja do sistema a bateria de mouses e teclados sem fio, sem precisar do G HUB nem do driver da AULA:
+
+- **Windows:** mouse **Logitech PRO X Superlight 2** e teclado **AULA F75**.
+- **Linux (Ubuntu):** teclado **Logitech K235**. O mouse **Logitech M170** é reconhecido, mas não informa a bateria.
 
 ![Ícones da bandeja em cada estado](docs/img/tray-icons.png)
 
@@ -18,7 +21,7 @@ Cada dispositivo tem um ícone, e a cor indica o nível:
 | Verde | carregando |
 | Cinza | sem leitura |
 
-## Como usar
+## Como usar no Windows
 
 - **Parar o mouse sobre o ícone:** mostra a porcentagem, o status e a legenda das cores.
 - **Clicar com o botão esquerdo:** lê a bateria na hora. Sem clicar, a leitura acontece a cada 2 minutos.
@@ -32,17 +35,31 @@ Superlight 2: 89% (descarregando)
 AULA F75: 88% (descarregando)
 ```
 
+## Como usar no Linux
+
+Clique no ícone para abrir o menu, com a leitura de cada dispositivo, a hora da última leitura, *Atualizar agora*, *Iniciar com o sistema* e *Sair*. A leitura também acontece a cada 2 minutos.
+
+Dispositivos que informam só um nível aproximado, como o K235, aparecem sem porcentagem: o ícone fica vermelho nos níveis crítico e baixo, e branco nos demais.
+
+Para instalar, gere o pacote `.deb` como explicado em [Compilar](#linux).
+
 ## Dispositivos compatíveis
 
-| Dispositivo | Conexão | USB (VID:PID) |
-|---|---|---|
-| Logitech PRO X Superlight 2 | receptor LIGHTSPEED | `046D:C547` |
-| Logitech PRO X Superlight 2 | cabo USB | `046D:C094` |
-| AULA F75 | dongle 2.4 GHz | `3554:FA09` |
+| Dispositivo | Conexão | USB (VID:PID) | Validado em | Leitura |
+|---|---|---|---|---|
+| Logitech PRO X Superlight 2 | receptor LIGHTSPEED | `046D:C547` | Windows | porcentagem |
+| Logitech PRO X Superlight 2 | cabo USB | `046D:C094` | Windows | porcentagem |
+| AULA F75 | dongle 2.4 GHz | `3554:FA09` | Windows | porcentagem |
+| Logitech K235 | receptor Nano | `046D:C534` (teclado `4023`) | Ubuntu 26.04 | nível aproximado |
+| Logitech M170 | receptor Nano | `046D:C534` (mouse `4054`) | Ubuntu 26.04 | não informa a bateria |
 
 O F75 só é lido com a chave em **2.4 GHz**. Os modos Bluetooth e cabo não são suportados. Outros modelos das mesmas marcas não foram testados.
 
+O M170 não tem nenhum recurso de bateria no protocolo da Logitech, então nenhuma leitura é possível. O K235 e o M170 só são lidos no Linux. O Superlight 2 e o F75 não foram testados no Linux, onde a leitura deles exige permissão de acesso aos dispositivos `/dev/hidraw*`.
+
 ## Compilar
+
+### Windows
 
 Você precisa do Windows 64 bits e do [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
@@ -54,6 +71,22 @@ dotnet publish Battray.Cli -c Release -r win-x64 --self-contained false -p:Publi
 ```
 
 Use os executáveis da pasta `dist`. Para rodar em outro PC, instale nele o .NET 10 Desktop Runtime ou compile com `--self-contained true`, que gera um arquivo maior e sem dependências.
+
+### Linux
+
+Você precisa do .NET 10 SDK. No Ubuntu 26.04:
+
+```bash
+sudo apt install dotnet-sdk-10.0
+git clone https://github.com/dellabeneta/Battray.git
+cd Battray
+packaging/linux/build-deb.sh
+sudo apt install ./dist/battray_*_amd64.deb
+```
+
+Depois, abra o **Battray** pelo menu de aplicativos. O pacote já leva o .NET junto e serve para PCs de 64 bits (amd64). Para remover, use `sudo apt remove battray`.
+
+Para ler uma vez no terminal, sem instalar: `dotnet run --project Battray.Cli`.
 
 ## Aviso do Windows ao abrir
 
@@ -69,7 +102,9 @@ Para abrir mesmo assim, clique em **Mais informações** e depois em **Executar 
 
 **O F75 para em 99% no cabo.** É como o teclado informa a carga. No nosso teste, ele só passou a 100% depois de tirar e recolocar o cabo.
 
-**Não vejo os ícones.** O Windows 11 esconde ícones novos na setinha `^`. Arraste-os para a barra de tarefas para deixá-los sempre visíveis.
+**Não vejo os ícones no Windows.** O Windows 11 esconde ícones novos na setinha `^`. Arraste-os para a barra de tarefas para deixá-los sempre visíveis.
+
+**Não vejo os ícones no Linux.** O GNOME precisa da extensão *AppIndicator*, que já vem ativa no Ubuntu.
 
 ## Documentação
 
@@ -78,6 +113,6 @@ Para abrir mesmo assim, clique em **Mais informações** e depois em **Executar 
 
 ## Licença
 
-[MIT](LICENSE). A leitura USB usa a biblioteca [HidSharp](https://www.nuget.org/packages/HidSharp), de licença Apache 2.0.
+[MIT](LICENSE). A leitura USB usa a biblioteca [HidSharp](https://www.nuget.org/packages/HidSharp), de licença Apache 2.0. O aplicativo para Linux usa o [Avalonia](https://avaloniaui.net), de licença MIT.
 
 Projeto independente, sem vínculo com a Logitech ou a AULA. As marcas pertencem aos seus donos.
