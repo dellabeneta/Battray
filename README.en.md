@@ -46,7 +46,7 @@ The F75 is only read with its switch set to **2.4 GHz**. Bluetooth and wired mod
 
 ## Build
 
-You need 64-bit Windows and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+You need 64-bit Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 git clone https://github.com/dellabeneta/Battray.git
@@ -55,7 +55,7 @@ dotnet publish Battray.Tray -c Release -r win-x64 --self-contained false -p:Publ
 dotnet publish Battray.Cli -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
 ```
 
-Use the executables in the `dist` folder. To run on another PC, install the .NET 8 Desktop Runtime there, or build with `--self-contained true` for a larger file with no dependencies.
+Use the executables in the `dist` folder. To run on another PC, install the .NET 10 Desktop Runtime there, or build with `--self-contained true` for a larger file with no dependencies.
 
 ## Windows warning on first run
 

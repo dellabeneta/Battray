@@ -44,7 +44,7 @@ O F75 só é lido com a chave em **2.4 GHz**. Os modos Bluetooth e cabo não sã
 
 ## Compilar
 
-Você precisa do Windows 64 bits e do [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+Você precisa do Windows 64 bits e do [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 git clone https://github.com/dellabeneta/Battray.git
@@ -53,7 +53,7 @@ dotnet publish Battray.Tray -c Release -r win-x64 --self-contained false -p:Publ
 dotnet publish Battray.Cli -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
 ```
 
-Use os executáveis da pasta `dist`. Para rodar em outro PC, instale nele o .NET 8 Desktop Runtime ou compile com `--self-contained true`, que gera um arquivo maior e sem dependências.
+Use os executáveis da pasta `dist`. Para rodar em outro PC, instale nele o .NET 10 Desktop Runtime ou compile com `--self-contained true`, que gera um arquivo maior e sem dependências.
 
 ## Aviso do Windows ao abrir
 
