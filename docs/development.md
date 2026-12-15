@@ -37,6 +37,14 @@ $env:BATTRAY_DEBUG = '1'
 dotnet run --project Battray.Cli
 ```
 
+## Reading Bluetooth headphones
+
+The headphones do not use a vendor protocol. Windows keeps the battery level of Bluetooth devices in property `{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2` of one of the device's `BTHENUM` nodes, usually the Hands-Free one. `BluetoothBatteryProvider` reads it through SetupAPI.
+
+The value is still stored after the headphones disconnect. So they only count as connected while an audio output (class `AudioEndpoint`) is present in the same device container (`ContainerId`).
+
+Besides the reading every 2 minutes, the tray receives `WM_DEVICECHANGE` and reads everything again 3 seconds after a USB or Bluetooth device is connected or disconnected.
+
 ## Icons
 
 Tray icons are drawn on a 16×16 grid, because that is their size when the display is at 100% scale. To generate an image with every style and state:
@@ -44,6 +52,12 @@ Tray icons are drawn on a 16×16 grid, because that is their size when the displ
 ```powershell
 dotnet build Battray.Tray
 .\Battray.Tray\bin\Debug\net8.0-windows\Battray.exe --preview-icons preview
+```
+
+To regenerate the README image (`docs/img/tray-icons.png`), with every device in each color:
+
+```powershell
+.\Battray.Tray\bin\Debug\net8.0-windows\Battray.exe --readme-image docs\img\tray-icons.png
 ```
 
 To regenerate the program icon, run `dotnet run` inside `assets/IconGen`.
