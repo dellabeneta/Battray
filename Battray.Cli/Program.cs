@@ -5,6 +5,13 @@ IBatteryProvider[] providers =
 [
     new LogitechProvider(),
     new AulaProvider(),
+    .. OperatingSystem.IsLinux()
+        ? new IBatteryProvider[]
+        {
+            new LinuxLogitechProvider("Logitech K235", 0x4023),
+            new LinuxLogitechProvider("Logitech M170", 0x4054, reportsBattery: false),
+        }
+        : [],
 ];
 
 foreach (var provider in providers)
@@ -16,6 +23,12 @@ foreach (var provider in providers)
         continue;
     }
 
+    if (r.Status == ChargeStatus.Unsupported)
+    {
+        Console.WriteLine($"{r.DeviceName}: conectado, mas este modelo não informa a bateria");
+        continue;
+    }
+
     string status = r.Status switch
     {
         ChargeStatus.Discharging => "descarregando",
@@ -24,6 +37,15 @@ foreach (var provider in providers)
         ChargeStatus.Error => "erro de carga",
         _ => "status desconhecido",
     };
-    string value = r.Percent is int p ? $"{p}%" : r.Detail ?? "?";
+    string? level = r.Level switch
+    {
+        BatteryLevel.Critical => "nível crítico",
+        BatteryLevel.Low => "nível baixo",
+        BatteryLevel.Normal => "nível normal",
+        BatteryLevel.High => "nível alto",
+        BatteryLevel.Full => "nível cheio",
+        _ => null,
+    };
+    string value = r.Percent is int p ? $"{p}%" : level ?? r.Detail ?? "?";
     Console.WriteLine($"{r.DeviceName}: {value} ({status})");
 }

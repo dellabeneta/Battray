@@ -7,8 +7,10 @@
 | Pasta | Conteúdo |
 |---|---|
 | `Battray.Core` | leitura da bateria, com uma classe por fabricante |
-| `Battray.Tray` | aplicativo de bandeja (WinForms) |
+| `Battray.Tray` | aplicativo de bandeja para Windows (WinForms) |
+| `Battray.Linux` | aplicativo de bandeja para Linux (Avalonia) |
 | `Battray.Cli` | versão de terminal |
+| `packaging/linux` | gerador do pacote `.deb` |
 | `assets` | ícone do programa e o gerador dele (`IconGen`) |
 
 A versão, a empresa e os direitos autorais dos executáveis ficam em `Directory.Build.props`.
@@ -20,6 +22,14 @@ A versão, a empresa e os direitos autorais dos executáveis ficam em `Directory
 3. Se não for mouse nem teclado, desenhe um ícone novo em `Battray.Tray/DeviceIcons.cs`.
 
 `ReadBattery()` roda fora da thread da interface e pode levar alguns segundos. O Windows limita a dica do ícone a 127 caracteres, e a legenda já ocupa boa parte disso, então prefira nomes curtos.
+
+No Linux, inclua a classe também na lista `_devices` de `Battray.Linux/TrayController.cs`. Se o kernel já publica a bateria de um dispositivo Logitech, basta usar `LinuxLogitechProvider` com o id dele; para conferir, veja se existe uma pasta em `/sys/bus/hid/devices/*046D:<id>*/power_supply`.
+
+## Leitura no Linux
+
+O driver `hid-logitech-hidpp` do kernel conversa com o dispositivo e publica a bateria no sysfs, que pode ser lido sem root. O Battray usa a porcentagem, se houver, ou o nível (`Critical`, `Low`, `Normal`, `High`, `Full`).
+
+O K235 usa o recurso HID++ `0x1000` e informa poucos degraus: no nosso teste, 30, com 5 como próximo. O kernel publica isso só como nível (`Normal`), e o Battray faz o mesmo em vez de mostrar uma porcentagem enganosa. O M170 não tem os recursos de bateria `0x1000`, `0x1001`, `0x1004` nem `0x1F20`.
 
 ## Leitura do Superlight 2
 
@@ -43,7 +53,7 @@ Os ícones da bandeja são desenhados em uma grade de 16×16, porque é esse o t
 
 ```powershell
 dotnet build Battray.Tray
-.\Battray.Tray\bin\Debug\net8.0-windows\Battray.exe --preview-icons preview
+.\Battray.Tray\bin\Debug\net10.0-windows\Battray.exe --preview-icons preview
 ```
 
 Para gerar de novo o ícone do programa, rode `dotnet run` dentro de `assets/IconGen`.
