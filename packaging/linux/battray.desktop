@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Battray
+Comment=Bateria do mouse e do teclado na bandeja
+Comment[en]=Mouse and keyboard battery in the system tray
+Exec=battray
+Icon=battray
+Terminal=false
+Categories=Utility;

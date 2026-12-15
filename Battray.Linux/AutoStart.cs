@@ -14,12 +14,14 @@ internal static class AutoStart
         if (!enabled) { File.Delete(FilePath); return; }
 
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
+        // TryExec: se o programa for desinstalado, a entrada é ignorada.
         // Exec: aspas protegem espaços; % é especial e precisa ser dobrado.
         File.WriteAllText(FilePath, $"""
             [Desktop Entry]
             Type=Application
             Name=Battray
             Comment=Bateria do mouse e do teclado na bandeja
+            TryExec={Environment.ProcessPath}
             Exec="{Environment.ProcessPath?.Replace("%", "%%")}"
             Terminal=false
 

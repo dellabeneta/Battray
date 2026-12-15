@@ -9,6 +9,8 @@
     <AssemblyName>battray</AssemblyName>
     <RootNamespace>Battray.Linux</RootNamespace>
     <AssemblyTitle>Battray (Linux)</AssemblyTitle>
+    <!-- Dispensa a biblioteca ICU, cuja versão muda a cada Ubuntu. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
   <ItemGroup>
