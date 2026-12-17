@@ -5,8 +5,6 @@ using Battray.Providers;
 
 namespace Battray.Tray;
 
-public enum DeviceKind { Mouse, Keyboard }
-
 public enum GlyphStyle
 {
     Solid,     // 1: silhueta cheia
@@ -28,8 +26,8 @@ internal static class DeviceIcons
 
     public static Color StateColor(BatteryReading? r) => r switch
     {
-        null or { Percent: null } => Gray,
         { Status: ChargeStatus.Charging or ChargeStatus.Full } => Green,
+        null or { Percent: null } => Gray,
         { Percent: <= 20 } => Red,
         { Percent: <= 50 } => Amber,
         _ => White,

@@ -1,5 +1,7 @@
 namespace Battray.Providers;
 
+public enum DeviceKind { Mouse, Keyboard }
+
 public enum ChargeStatus
 {
     Unknown,
@@ -17,6 +19,15 @@ public interface IBatteryProvider
 {
     /// <summary>Nome amigável do dispositivo (ex.: "Superlight 2").</summary>
     string Name { get; }
+
+    /// <summary>Tipo do dispositivo; define o desenho do ícone.</summary>
+    DeviceKind Kind { get; }
+
+    /// <summary>
+    /// O dispositivo (ou o dongle dele) está conectado/pareado neste PC? Barato, sem falar com o
+    /// aparelho: serve para só mostrar ícone de quem existe, mesmo que esteja dormindo agora.
+    /// </summary>
+    bool IsPresent();
 
     /// <summary>Lê a bateria. Retorna null se o dispositivo não foi encontrado ou não respondeu.</summary>
     BatteryReading? ReadBattery();

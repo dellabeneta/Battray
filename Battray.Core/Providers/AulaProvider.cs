@@ -22,6 +22,9 @@ public sealed class AulaProvider : IBatteryProvider
     private const byte MsgBattery = 0x0A;
 
     public string Name => "AULA F75";
+    public DeviceKind Kind => DeviceKind.Keyboard;
+
+    public bool IsPresent() => DeviceList.Local.GetHidDevices(Vid, Pid).Any();
 
     public BatteryReading? ReadBattery()
     {

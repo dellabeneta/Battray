@@ -16,7 +16,8 @@ The executables' version, company and copyright are set in `Directory.Build.prop
 ## Adding a device
 
 1. In `Battray.Core/Providers`, create a class that implements `IBatteryProvider`. Its `ReadBattery()` method returns the percentage and status, or `null` if the device does not answer.
-2. Add the class to the `devices` list in `Battray.Tray/TrayContext.cs` and to the `providers` list in `Battray.Cli/Program.cs`.
+   Besides `ReadBattery()`, the interface requires `Kind` (mouse or keyboard) and `IsPresent()`, a cheap check that the device exists on the PC. The tray only shows an icon for present devices.
+2. Add the class to the list in `Battray.Core/DeviceCatalog.cs`. The tray and the CLI both read that list. Bluetooth LE keyboards and mice need no code: the `devices.json` described in the README is enough.
 3. If it is neither a mouse nor a keyboard, draw a new icon in `Battray.Tray/DeviceIcons.cs`.
 
 `ReadBattery()` runs off the UI thread and may take a few seconds. Windows limits the icon tooltip to 127 characters, and the legend already uses most of that, so keep names short.

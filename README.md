@@ -1,4 +1,4 @@
-<img src="docs/img/logo.png" width="96" alt="Ícone do Battray">
+﻿<img src="docs/img/logo.png" width="96" alt="Ícone do Battray">
 
 # Battray
 
@@ -39,8 +39,22 @@ AULA F75: 88% (descarregando)
 | Logitech PRO X Superlight 2 | receptor LIGHTSPEED | `046D:C547` |
 | Logitech PRO X Superlight 2 | cabo USB | `046D:C094` |
 | AULA F75 | dongle 2.4 GHz | `3554:FA09` |
+| Qualquer teclado/mouse Bluetooth LE com serviço de bateria (testado: Royal Kludge RK100, Rapoo MT760 Pro) | Bluetooth | declarado em `devices.json` (veja abaixo) |
 
 O F75 só é lido com a chave em **2.4 GHz**. Os modos Bluetooth e cabo não são suportados. Outros modelos das mesmas marcas não foram testados.
+
+### Dispositivos Bluetooth
+
+Pareie o aparelho no Windows e crie `%APPDATA%\Battray\devices.json` com o início do nome que aparece em Configurações › Bluetooth:
+
+```json
+[
+  { "name": "RK100", "bluetoothName": "RK100", "kind": "keyboard" },
+  { "name": "Meu mouse", "bluetoothName": "Rapoo", "kind": "mouse" }
+]
+```
+
+O ícone só aparece para dispositivos presentes no PC. O Windows não informa se um aparelho Bluetooth está carregando, então o Battray só mostra o nível, com as cores por faixa (sem verde). Em carga o firmware costuma mostrar um nível falso (Rapoo 0%, RK100 100%): quando o Windows marca o nível como inválido, o ícone fica cinza com "nível indisponível".
 
 ## Compilar
 

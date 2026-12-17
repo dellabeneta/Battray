@@ -1,13 +1,11 @@
-﻿using Battray.Providers;
+﻿using Battray;
+using Battray.Providers;
 
-// Lista de módulos. Para suportar um novo dispositivo, basta adicionar aqui.
-IBatteryProvider[] providers =
-[
-    new LogitechProvider(),
-    new AulaProvider(),
-];
+// Os dispositivos vêm de DeviceCatalog (modelos conhecidos + %APPDATA%\Battray\devices.json).
+var present = DeviceCatalog.Load().Where(p => p.IsPresent()).ToList();
+if (present.Count == 0) Console.WriteLine("Nenhum dispositivo compatível encontrado.");
 
-foreach (var provider in providers)
+foreach (var provider in present)
 {
     var r = provider.ReadBattery();
     if (r is null)

@@ -16,6 +16,10 @@ internal static class Program
         if (!first) return;
 
         ApplicationConfiguration.Initialize();
-        Application.Run(new TrayContext());
+        try { Application.Run(new TrayContext()); }
+        catch (InvalidDataException ex)
+        {
+            MessageBox.Show(ex.Message, "Battray: configuração inválida", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 }

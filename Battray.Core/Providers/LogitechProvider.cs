@@ -21,6 +21,11 @@ public sealed class LogitechProvider : IBatteryProvider
     private static readonly bool Debug = Environment.GetEnvironmentVariable("BATTRAY_DEBUG") == "1";
 
     public string Name => "Superlight 2";
+    public DeviceKind Kind => DeviceKind.Mouse;
+
+    public bool IsPresent() =>
+        DeviceList.Local.GetHidDevices(LogitechVid, LightspeedPid).Any() ||
+        DeviceList.Local.GetHidDevices(LogitechVid, WiredPid).Any();
 
     public BatteryReading? ReadBattery()
     {
